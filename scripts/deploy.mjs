@@ -50,18 +50,18 @@ fs.cpSync(dist, stage, { recursive: true })
 // 让 GitHub Pages 原样提供静态文件，不经过 Jekyll 处理。
 fs.writeFileSync(path.join(stage, '.nojekyll'), '')
 
-if (fs.existsSync(localGh) || process.env.GH_CONFIG_DIR) {
-  // 幂等地确保 git 可以通过 gh 读取登录凭证。
-  const setup = spawnSync(fs.existsSync(localGh) ? localGh : 'gh', ['auth', 'setup-git', '--hostname', 'github.com'], { cwd: root, env, stdio: 'pipe', encoding: 'utf8' })
-  if (setup.status !== 0) {
-    console.warn('提示：gh auth setup-git 未成功，将继续尝试使用现有 Git 凭证。')
-  }
-}
-
 console.log('\n[3/3] 提交并更新 GitHub Pages 分支…')
 run(git, ['init', '-b', 'gh-pages'], stage)
 run(git, ['config', 'user.name', owner], stage)
 run(git, ['config', 'user.email', email], stage)
+
+// 只为本次生成的仓库配置 gh 凭证助手，不修改用户的全局 Git 配置。
+const ghCommand = fs.existsSync(localGh) ? localGh : 'gh'
+const ghAvailable = spawnSync(ghCommand, ['--version'], { cwd: root, env, stdio: 'ignore' }).status === 0
+if (ghAvailable) {
+  run(git, ['config', '--local', 'credential.https://github.com.helper', ''], stage)
+  run(git, ['config', '--local', '--add', 'credential.https://github.com.helper', '!gh auth git-credential'], stage)
+}
 run(git, ['add', '-A'], stage)
 const stamp = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC'
 run(git, ['commit', '-m', `Deploy cosine notes · ${stamp}`], stage)
