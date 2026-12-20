@@ -245,7 +245,7 @@ function pad(value: number): string {
             <div class="eyebrow section-eyebrow light"><span class="eyebrow-number">02</span> OPEN LIBRARY</div>
             <h2 class="library-title">能带走的，<br />不只是<span>灵感。</span></h2>
             <p class="library-lead">
-              模板、清单和工具包，都是我在用的整理方法。没有门槛，也不用登录，点一下就能保存到你的设备里。
+              模板、清单、工具与安装包，都是我愿意分享的实用资源。没有门槛，也不用登录，点一下就能保存到你的设备里。
             </p>
             <div class="library-actions">
               <a class="btn btn-coral" :href="withBase('/files/')">

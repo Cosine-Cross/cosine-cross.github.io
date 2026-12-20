@@ -152,7 +152,7 @@ try {
   assert.equal(await desktop.page.locator('.small-note').count(), 2)
   assert.equal(await desktop.page.locator('.library-file').count(), 3)
   assert.ok((await desktop.page.locator('.hero-stats').innerText()).includes('05'))
-  assert.ok((await desktop.page.locator('.hero-stats').innerText()).includes('06'))
+  assert.ok((await desktop.page.locator('.hero-stats').innerText()).includes('08'))
   await desktop.page.locator('.btn-primary').click()
   await desktop.page.waitForURL('**/notes/')
   assert.equal(await desktop.page.locator('.archive-card').count(), 5)
@@ -160,8 +160,8 @@ try {
   await desktop.page.goBack({ waitUntil: 'networkidle' })
   await desktop.page.locator('.btn-ghost').click()
   await desktop.page.waitForURL('**/files/')
-  assert.equal(await desktop.page.locator('.file-card').count(), 6)
-  pass('首页次按钮可进入资料库，资料库渲染 6 份资料')
+  assert.equal(await desktop.page.locator('.file-card').count(), 8)
+  pass('首页次按钮可进入资料库，资料库渲染 8 份资料')
 
   // 3 —— 中文本地搜索
   await desktop.page.goto(`${base}/`, { waitUntil: 'networkidle' })
@@ -212,7 +212,7 @@ try {
   // 5 —— 资料库筛选与搜索
   await desktop.page.goto(`${base}/files/`, { waitUntil: 'networkidle' })
   const fileCards = desktop.page.locator('.file-card')
-  assert.equal(await fileCards.count(), 6)
+  assert.equal(await fileCards.count(), 8)
   await desktop.page.locator('.type-pill', { hasText: 'Markdown' }).click()
   await waitForCount(desktop.page, '.file-card', 3)
   await desktop.page.locator('.search-field input').fill('复盘')
@@ -224,13 +224,19 @@ try {
   await desktop.page.locator('.type-pill', { hasText: 'PDF' }).click()
   await waitForCount(desktop.page, '.file-card', 1)
   assert.ok((await fileCards.first().innerText()).includes('知识库启动清单'))
+  await desktop.page.locator('.type-pill', { hasText: 'EXE' }).click()
+  await waitForCount(desktop.page, '.file-card', 2)
+  const exeTitles = await fileCards.locator('h2').allInnerTexts()
+  assert.deepEqual(exeTitles, ['JiYu Trainer 便携版', 'Clash Verge Rev 2.3.1 x64 安装包'])
+  await desktop.page.locator('.search-field input').fill('Clash')
+  await waitForCount(desktop.page, '.file-card', 1)
   await desktop.page.locator('.reset-filters').click()
-  await waitForCount(desktop.page, '.file-card', 6)
+  await waitForCount(desktop.page, '.file-card', 8)
   await desktop.page.locator('.search-field input').fill('完全不存在的内容xyz')
   await waitForCount(desktop.page, '.file-card', 0)
   assert.ok(await desktop.page.locator('.files-empty').isVisible())
   await desktop.page.locator('.files-empty button').click()
-  await waitForCount(desktop.page, '.file-card', 6)
+  await waitForCount(desktop.page, '.file-card', 8)
   await desktop.page.locator('.search-field input').fill('表格')
   await waitForCount(desktop.page, '.file-card', 1)
   assert.ok((await fileCards.first().innerText()).includes('灵感收集表'))
@@ -262,7 +268,20 @@ try {
   assert.equal(pdfResponse.status(), 200)
   assert.ok((pdfResponse.headers()['content-type'] || '').includes('pdf'))
   assert.equal((await pdfResponse.body()).subarray(0, 5).toString(), '%PDF-')
-  pass('Markdown 与 ZIP 下载文件名、内容哈希与源文件一致；PDF 预览链接返回有效 application/pdf')
+  for (const [title, filename] of [
+    ['JiYu Trainer 便携版', 'JiYuTrainer.exe'],
+    ['Clash Verge Rev 2.3.1 x64 安装包', 'Clash.Verge_2.3.1_x64-setup.exe']
+  ]) {
+    const exeCard = fileCards.filter({ hasText: title })
+    const exeDownloadPromise = desktop.page.waitForEvent('download')
+    await exeCard.locator('.file-download').click()
+    const exeDownload = await exeDownloadPromise
+    assert.equal(exeDownload.suggestedFilename(), filename)
+    const savedExe = path.join(artifactDir, exeDownload.suggestedFilename())
+    await exeDownload.saveAs(savedExe)
+    assert.equal(sha256(fs.readFileSync(savedExe)), sha256(fs.readFileSync(path.join(localSource, filename))))
+  }
+  pass('Markdown、ZIP 与两个 EXE 均以下载方式保存，文件名与 SHA-256 和源文件一致；PDF 预览链接返回有效 application/pdf')
 
   // 7 —— 移动端布局与导航
   const mobile = await newPage({ width: 390, height: 844 })
@@ -283,7 +302,7 @@ try {
   await mobile.page.screenshot({ path: path.join(root, 'artifacts', 'screens', 'mobile-menu.png') })
   await mobile.page.locator('.VPNavScreenMenuLink', { hasText: '资料库' }).click()
   await mobile.page.waitForURL('**/files/')
-  assert.equal(await mobile.page.locator('.file-card').count(), 6)
+  assert.equal(await mobile.page.locator('.file-card').count(), 8)
   pass('390px 移动端无横向溢出，5 个关键页面菜单按钮正常；展开菜单可导航到资料库')
   await mobile.context.close()
 

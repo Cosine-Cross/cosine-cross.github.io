@@ -130,7 +130,7 @@ import { withBase } from 'vitepress'
             </a>
             <a class="find-card" :href="withBase('/files/')">
               <span class="find-icon find-icon-gold">↓</span>
-              <span class="find-copy"><strong>资料库</strong><small>可以直接下载的模板、清单与工具包</small></span>
+              <span class="find-copy"><strong>资料库</strong><small>可以直接下载的模板、清单、工具与安装包</small></span>
               <span class="find-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="find-card" href="https://github.com/Cosine-Cross" target="_blank" rel="noopener noreferrer">

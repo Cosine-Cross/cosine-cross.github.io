@@ -71,5 +71,29 @@
     "tags": ["合集", "入门"],
     "tone": "ink",
     "featured": false
+  },
+  {
+    "file": "JiYuTrainer.exe",
+    "title": "JiYu Trainer 便携版",
+    "description": "JiYu Trainer Pocket Edition，文件版本 1.7.6.0515。Windows 可执行文件，未签名，运行前请确认来源。",
+    "type": "EXE",
+    "ext": "EXE",
+    "category": "Windows 工具",
+    "version": "1.7.6.0515",
+    "tags": ["Windows", "可执行文件", "工具"],
+    "tone": "coral",
+    "featured": false
+  },
+  {
+    "file": "Clash.Verge_2.3.1_x64-setup.exe",
+    "title": "Clash Verge Rev 2.3.1 x64 安装包",
+    "description": "Clash Verge Rev 2.3.1 的 Windows x64 安装程序。此副本未带 Authenticode 数字签名，运行前请确认来源。",
+    "type": "EXE",
+    "ext": "EXE",
+    "category": "网络工具",
+    "version": "2.3.1 · x64",
+    "tags": ["Windows", "网络工具", "安装包"],
+    "tone": "blue",
+    "featured": false
   }
 ]

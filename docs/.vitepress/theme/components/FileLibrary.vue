@@ -107,7 +107,7 @@ function resetFilters() {
               <div class="pass-punch"></div>
             </div>
             <div class="pass-sticker">FREE<br /><strong>↓</strong></div>
-            <div class="pass-tag">PDF · MD · CSV · ZIP</div>
+            <div class="pass-tag">PDF · MD · CSV · ZIP · EXE</div>
           </div>
         </div>
       </div>
@@ -228,18 +228,18 @@ function resetFilters() {
           <div class="guide-head">
             <div class="guide-eyebrow"><span>HOW TO USE</span> 使用小贴士</div>
             <h2 id="guide-title">拿到文件之后。</h2>
-            <p>模板不是标准答案，它只是一个更容易开始的起点。</p>
+            <p>模板与工具都是起点，真正重要的是用起来。</p>
           </div>
           <div class="guide-steps">
             <div class="guide-step">
               <span class="guide-number">01</span>
               <h3>下载</h3>
-              <p>点击卡片右侧的下载按钮。PDF 可以点“在线预览”先看看再决定。</p>
+              <p>点击下载按钮保存文件。PDF 可先在线预览；EXE 是 Windows 程序，请先确认来源与签名。</p>
             </div>
             <div class="guide-step">
               <span class="guide-number">02</span>
               <h3>打开</h3>
-              <p>Markdown 用任意文本编辑器或笔记软件；CSV 用表格软件；PDF 可直接打印。</p>
+              <p>Markdown 用文本编辑器或笔记软件；CSV 用表格软件；PDF 可打印；EXE 需在 Windows 上运行。</p>
             </div>
             <div class="guide-step">
               <span class="guide-number">03</span>
@@ -1482,22 +1482,16 @@ function resetFilters() {
   }
 
   .type-filters {
-    gap: 5px;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
-    overflow-x: auto;
-    padding-bottom: 3px;
-    scrollbar-width: none;
-  }
-
-  .type-filters::-webkit-scrollbar {
-    display: none;
   }
 
   .type-pill {
-    flex: none;
+    justify-content: center;
     min-height: 35px;
-    padding: 0 11px;
+    padding: 0 8px;
     font-size: 0.73rem;
   }
 
