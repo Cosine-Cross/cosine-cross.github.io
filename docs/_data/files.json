@@ -1,0 +1,75 @@
+[
+  {
+    "file": "reading-note-template.md",
+    "title": "阅读笔记模板",
+    "description": "把一本好书的要点、疑问与行动，整理成一份能反复回看的阅读档案。",
+    "type": "Markdown",
+    "ext": "MD",
+    "category": "笔记模板",
+    "version": "v1.0",
+    "tags": ["阅读", "模板"],
+    "tone": "coral",
+    "featured": true
+  },
+  {
+    "file": "weekly-review-template.md",
+    "title": "周复盘模板",
+    "description": "用四个问题回看一周：有哪些进展、卡在哪里、能量如何、下一步做什么。",
+    "type": "Markdown",
+    "ext": "MD",
+    "category": "复盘模板",
+    "version": "v1.0",
+    "tags": ["复盘", "模板"],
+    "tone": "green",
+    "featured": true
+  },
+  {
+    "file": "knowledge-base-checklist.pdf",
+    "title": "知识库启动清单",
+    "description": "一页纸的打印版清单：从确定主题、建立收件箱，到写出第一篇笔记。",
+    "type": "PDF",
+    "ext": "PDF",
+    "category": "行动清单",
+    "version": "v1.0",
+    "tags": ["知识管理", "清单"],
+    "tone": "gold",
+    "featured": true,
+    "preview": true
+  },
+  {
+    "file": "idea-inbox.csv",
+    "title": "灵感收集表",
+    "description": "一个不打断思路的收件箱。记录标题、来源、关键词与下一步，稍后再整理。",
+    "type": "CSV",
+    "ext": "CSV",
+    "category": "表格模板",
+    "version": "v1.0",
+    "tags": ["收集", "Excel"],
+    "tone": "blue",
+    "featured": false
+  },
+  {
+    "file": "project-retrospective-template.md",
+    "title": "项目复盘模板",
+    "description": "项目结束后，不急着写总结。先回看目标与事实，再提炼可以复用的经验。",
+    "type": "Markdown",
+    "ext": "MD",
+    "category": "复盘模板",
+    "version": "v1.0",
+    "tags": ["项目", "复盘"],
+    "tone": "green",
+    "featured": false
+  },
+  {
+    "file": "cosine-notes-starter-kit.zip",
+    "title": "余弦笔记 · 新手资料包",
+    "description": "一次带走全部 5 份模板：阅读、周复盘、项目复盘、灵感收集表与启动清单。",
+    "type": "ZIP",
+    "ext": "ZIP",
+    "category": "打包下载",
+    "version": "v1.0",
+    "tags": ["合集", "入门"],
+    "tone": "ink",
+    "featured": false
+  }
+]

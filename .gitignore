@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+
+# Local portable tools, credentials, and verification artifacts
+.tools/
+.env
+.env.*
+
+# Editable pre-deploy copy and local verification artifacts
+.deploy-gh-pages/
+artifacts/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

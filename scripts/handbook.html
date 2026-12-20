@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>知识库启动清单 · 余弦笔记</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: #f7f3e9;
+      color: #1b3029;
+      font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 100% 100%, rgba(232, 173, 84, .12), transparent 32%),
+        #f7f3e9;
+    }
+    .hero {
+      position: relative;
+      flex: none;
+      height: 71mm;
+      padding: 15mm 17mm 10mm;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 13%, rgba(238, 166, 88, .22), transparent 25%),
+        #163a30;
+      color: #fbf5e8;
+    }
+    .hero-curve {
+      position: absolute;
+      right: -10mm;
+      bottom: -3mm;
+      width: 135mm;
+      height: 70mm;
+      opacity: .21;
+    }
+    .dots {
+      position: absolute;
+      top: 10mm;
+      right: 12mm;
+      width: 33mm;
+      height: 20mm;
+      background-image: radial-gradient(rgba(248, 235, 209, .52) 0.32mm, transparent 0.36mm);
+      background-size: 2.8mm 2.8mm;
+      opacity: .5;
+    }
+    .brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 2.7mm; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 9.2mm;
+      height: 9.2mm;
+      border: 1px solid rgba(255, 250, 238, .19);
+      border-radius: 2.8mm;
+      background: rgba(255, 250, 238, .075);
+    }
+    .mark svg { width: 7mm; height: 7mm; }
+    .brand-cn { font-size: 8.5pt; font-weight: 700; letter-spacing: .13em; color: #fff8e9; }
+    .brand-en { margin-left: 2.5mm; padding-left: 2.8mm; border-left: 1px solid rgba(249, 241, 223, .25); font-family: Georgia, "Times New Roman", serif; font-size: 6.5pt; font-style: italic; letter-spacing: .11em; color: #efcb8e; }
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 2.3mm;
+      margin-top: 8.8mm;
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: #edc487;
+    }
+    .eyebrow::before { content: ''; width: 7mm; height: .45mm; background: #e77f5b; }
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 2.6mm 0 0;
+      font-family: "SimSun", "Songti SC", "Microsoft YaHei", serif;
+      font-size: 33pt;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: .015em;
+      color: #fcf6e9;
+    }
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      margin: 3.1mm 0 0;
+      font-size: 9.4pt;
+      font-weight: 400;
+      letter-spacing: .075em;
+      color: rgba(249, 242, 228, .71);
+    }
+    .seal {
+      position: absolute;
+      z-index: 2;
+      top: 16mm;
+      right: 20mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 23mm;
+      height: 23mm;
+      border-radius: 50%;
+      background: #db6643;
+      color: #fff8e9;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1;
+      transform: rotate(9deg);
+      box-shadow: inset 0 0 0 1mm #db6643, inset 0 0 0 1.18mm rgba(255, 244, 220, .48);
+    }
+    .seal strong { font-size: 18pt; font-weight: 500; }
+    .seal span { margin-top: 1.1mm; font-family: "Microsoft YaHei", sans-serif; font-size: 5.7pt; font-weight: 600; letter-spacing: .12em; }
+
+    .content { position: relative; flex: 1; padding: 10.5mm 17mm 0; }
+    .lead-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 7mm; }
+    .lead-title {
+      margin: 0;
+      font-family: "SimSun", "Songti SC", "Microsoft YaHei", serif;
+      font-size: 16.3pt;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -.01em;
+      color: #1b3029;
+    }
+    .lead-title em { position: relative; font-style: normal; color: #b94729; }
+    .lead-title em::after { content: ''; position: absolute; right: 0; bottom: .3mm; left: 0; height: 1.5mm; border-radius: 1mm; background: rgba(232, 173, 84, .44); z-index: -1; }
+    .lead-desc { max-width: 69mm; margin: .6mm 0 0; font-size: 8.1pt; line-height: 1.9; color: #5f7168; }
+    .meta-row { display: flex; align-items: center; gap: 3mm; margin-top: 4.2mm; font-size: 6.5pt; font-weight: 600; letter-spacing: .075em; color: #78877e; }
+    .meta-pill { display: inline-flex; align-items: center; gap: 1.5mm; padding: 1.15mm 2.8mm; border: .25mm solid rgba(23, 62, 51, .14); border-radius: 5mm; background: rgba(255, 253, 247, .55); }
+    .meta-dot { width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #df6541; }
+    .meta-line { flex: 1; height: .25mm; background: rgba(23, 62, 51, .14); }
+
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 3.2mm; margin-top: 5.4mm; }
+    .item {
+      position: relative;
+      min-height: 30.4mm;
+      padding: 4mm 4.2mm 3.5mm;
+      overflow: hidden;
+      border: .25mm solid rgba(23, 62, 51, .125);
+      border-radius: 3.7mm;
+      background: rgba(255, 253, 247, .68);
+      box-shadow: 0 1.2mm 2.7mm rgba(23, 62, 51, .035);
+    }
+    .item::before { content: ''; position: absolute; top: 0; left: 4.2mm; width: 7mm; height: .8mm; border-radius: 0 0 1mm 1mm; background: var(--tone, #df6541); }
+    .item-head { display: flex; align-items: center; gap: 2.6mm; }
+    .num { flex: none; width: 7mm; font-family: Georgia, "Times New Roman", serif; font-size: 13pt; font-style: italic; font-weight: 500; line-height: 1; color: var(--tone, #df6541); }
+    .item h2 { flex: 1; margin: 0; font-size: 10.7pt; font-weight: 700; line-height: 1.35; letter-spacing: .02em; color: #1b3029; }
+    .check { flex: none; width: 4.1mm; height: 4.1mm; border: .4mm solid rgba(23, 62, 51, .32); border-radius: 1.15mm; background: rgba(255, 253, 247, .75); }
+    .item p { margin: 2.3mm 0 0 9.6mm; font-size: 8.05pt; line-height: 1.72; letter-spacing: .012em; color: #485d54; }
+    .item strong { font-weight: 700; color: #243e34; }
+    .item:nth-child(1) { --tone: #df6541; }
+    .item:nth-child(2) { --tone: #cc9136; }
+    .item:nth-child(3) { --tone: #2d8068; }
+    .item:nth-child(4) { --tone: #4b839c; }
+    .item:nth-child(5) { --tone: #c05f46; }
+    .item:nth-child(6) { --tone: #50724b; }
+
+    .lower { display: grid; grid-template-columns: 1.12fr .88fr; gap: 3.2mm; margin-top: 4.8mm; }
+    .quote {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 3.4mm;
+      min-height: 22mm;
+      padding: 3.8mm 4.2mm;
+      overflow: hidden;
+      border-radius: 3.7mm;
+      background: #173e33;
+      color: #fbf5e9;
+    }
+    .quote::after { content: ''; position: absolute; right: -4mm; bottom: -7mm; width: 24mm; height: 24mm; border: .3mm solid rgba(251, 245, 233, .11); border-radius: 50%; }
+    .quote-mark { flex: none; font-family: Georgia, "Times New Roman", serif; font-size: 28pt; line-height: .8; color: #edba72; }
+    .quote blockquote { margin: 0; font-family: "SimSun", "Songti SC", "Microsoft YaHei", serif; font-size: 12.6pt; font-weight: 700; line-height: 1.48; letter-spacing: .02em; color: #fcf5e7; }
+    .quote small { display: block; margin-top: 1.45mm; font-family: "Microsoft YaHei", sans-serif; font-size: 5.8pt; font-weight: 500; letter-spacing: .11em; color: #edc78d; }
+    .start {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 22mm;
+      padding: 3.4mm 4.2mm;
+      border: .3mm dashed rgba(23, 62, 51, .29);
+      border-radius: 3.7mm;
+      background: rgba(239, 232, 214, .42);
+    }
+    .start-label { display: flex; align-items: center; gap: 1.8mm; font-size: 6.4pt; font-weight: 700; letter-spacing: .13em; color: #b94729; }
+    .start-label::before { content: ''; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #df6541; }
+    .start-title { margin-top: 1.6mm; font-size: 8.2pt; font-weight: 650; line-height: 1.65; color: #263f35; }
+    .write-line { height: 4mm; margin-top: 1mm; border-bottom: .25mm solid rgba(23, 62, 51, .32); }
+
+    .footer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: none;
+      margin: 5.4mm 17mm 0;
+      padding-top: 3.3mm;
+      border-top: .25mm solid rgba(23, 62, 51, .14);
+      font-size: 6.2pt;
+      letter-spacing: .075em;
+      color: #78877e;
+    }
+    .footer strong { font-weight: 650; letter-spacing: .11em; color: #3d564b; }
+    .footer .dot { display: inline-block; width: 1.1mm; height: 1.1mm; margin: 0 2.1mm .35mm; border-radius: 50%; background: #df6541; }
+    .footer .site { font-family: Georgia, "Times New Roman", serif; font-size: 7pt; font-style: italic; letter-spacing: .045em; color: #5e756a; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="dots"></div>
+      <svg class="hero-curve" viewBox="0 0 520 250" fill="none" aria-hidden="true">
+        <path d="M0 147C56 147 58 51 113 51C174 51 169 196 238 196C302 196 307 60 378 60C425 60 451 108 520 76" stroke="#f7e9d1" stroke-width="2" />
+        <path d="M0 163C56 163 58 67 113 67C174 67 169 212 238 212C302 212 307 76 378 76C425 76 451 124 520 92" stroke="#f7e9d1" stroke-width=".9" opacity=".62" />
+      </svg>
+      <div class="brand">
+        <span class="mark">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 21C8.5 7 13 8 19 20C24 30 28 30 34 18" stroke="#fbf4e2" stroke-width="3.2" stroke-linecap="round" /><circle cx="33" cy="10" r="3.2" fill="#ed9a68" /></svg>
+        </span>
+        <span class="brand-cn">余弦笔记</span>
+        <span class="brand-en">cosine notes</span>
+      </div>
+      <div class="eyebrow">A ONE-PAGE STARTER GUIDE</div>
+      <h1>知识库启动清单</h1>
+      <p class="hero-sub">从一团想法，到一个会生长的知识库</p>
+      <div class="seal"><strong>01</strong><span>一页纸 · 30 分钟</span></div>
+    </header>
+
+    <main class="content">
+      <div class="lead-row">
+        <h2 class="lead-title">不用等准备好，<br />今天就迈出<em>第一步</em>。</h2>
+        <p class="lead-desc">按顺序完成下面六件小事。不必一次全做到，每完成一项就勾掉一项——你的知识库从第一个动作开始生长。</p>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-pill"><span class="meta-dot"></span>给刚开始记录的你</span>
+        <span class="meta-line"></span>
+        <span>建议用时 / 约 30 分钟</span>
+      </div>
+
+      <section class="checklist" aria-label="六步启动清单">
+        <article class="item">
+          <div class="item-head"><span class="num">01</span><h2>选一个真正关心的主题</h2><span class="check"></span></div>
+          <p>写下你最想持续弄明白的<strong>一个问题</strong>。主题越具体，越容易判断什么值得留下。</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><span class="num">02</span><h2>建一个低摩擦的收件箱</h2><span class="check"></span></div>
+          <p>只负责记录，不急着分类。便签、备忘录或灵感表格都可以，关键是<strong>只有一个入口</strong>。</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><span class="num">03</span><h2>用问题筛选，而不是囤积</h2><span class="check"></span></div>
+          <p>遇到一条信息先问：它能帮我解决什么问题？如果答不上来，<strong>暂时不收藏</strong>。</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><span class="num">04</span><h2>用自己的话写第一条笔记</h2><span class="check"></span></div>
+          <p>选一个刚学到的概念，不看原文，写下三句话：<strong>它是什么、为什么重要、举个例子</strong>。</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><span class="num">05</span><h2>把它连接到一条旧知识</h2><span class="check"></span></div>
+          <p>给新笔记加上两条链接：一条指向你已经知道的，一条指向你仍有的疑问。<strong>连接产生新想法</strong>。</p>
+        </article>
+        <article class="item">
+          <div class="item-head"><span class="num">06</span><h2>在日历上定一个回看日</h2><span class="check"></span></div>
+          <p>每周留 20 分钟清空收件箱、重读一条旧笔记。删掉不再有用的，<strong>留下真正重要的</strong>。</p>
+        </article>
+      </section>
+
+      <section class="lower">
+        <div class="quote">
+          <span class="quote-mark">“</span>
+          <blockquote>收藏不是拥有，<br />写下来才算。<small>— 余弦手记 / WRITE IT DOWN</small></blockquote>
+        </div>
+        <div class="start">
+          <div class="start-label">今天就开始</div>
+          <div class="start-title">我最想持续弄明白的一个问题是：</div>
+          <div class="write-line"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><strong>余弦笔记</strong><span class="dot"></span>把学到的，写成自己的。</span>
+      <span class="site">cosine-cross.github.io</span>
+    </footer>
+  </div>
+</body>
+</html>

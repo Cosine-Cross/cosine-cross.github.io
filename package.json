@@ -1,0 +1,25 @@
+{
+  "name": "cosine-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "余弦笔记 —— 一个存放笔记与公开文件的个人知识库。",
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "dev": "vitepress dev docs --host 127.0.0.1",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --host 127.0.0.1",
+    "check": "node scripts/check-site.mjs",
+    "handbook": "node scripts/make-handbook.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource-variable/noto-sans-sc": "5.3.2",
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "markdown-it-task-lists": "2.1.1",
+    "playwright-core": "1.66.1",
+    "vitepress": "1.6.4",
+    "vue": "3.5.48"
+  }
+}
